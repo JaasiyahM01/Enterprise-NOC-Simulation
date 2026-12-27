@@ -185,20 +185,34 @@ This configuration allows the Zabbix server to communicate with devices across b
 <br><br>
 ## Network Connectivity Verification
 
-ICMP connectivity testing was performed to establish a functional network baseline and validate communication between the monitoring server, network infrastructure, and production endpoints.
+ICMP connectivity testing was performed from the Zabbix server to verify device reachability across the management and production subnets.
 
-**Testing objectives:**
+Four ICMP echo requests were sent to each monitored device using the following commands:
 
-- Default gateway reachability
-- Production endpoint connectivity
-- Inter-subnet communication
-- Monitoring server reachability to network devices
+- `ping -c 4 192.168.50.1`
+- `ping -c 4 192.168.2.2`
+- `ping -c 4 192.168.2.50`
+- `ping -c 4 192.168.2.60`
 
 ![Network Connectivity Verification](01-captures/connectivity-verification.png)
 
-*Figure 7 — ICMP connectivity testing within the enterprise network.*
+*Figure 7 — ICMP connectivity testing from the Zabbix monitoring server.*
 
-Successful connectivity tests confirmed that routed communication was possible between the management and production networks.
+**Analysis of Results:**
+
+| Device | Destination IP | Packets Sent | Packets Received | Packet Loss |
+|---|---|---|---|---|
+| RTR1 | 192.168.50.1 | 4 | 4 | 0% |
+| SW-PROD | 192.168.2.2 | 4 | 4 | 0% |
+| PC1 | 192.168.2.50 | 4 | 4 | 0% |
+| PC2 | 192.168.2.60 | 4 | 4 | 0% |
+
+- Successful communication with RTR1 verifies local subnet reachability.
+- Successful communication with SW-PROD, PC1, and PC2 verifies inter-subnet routing.
+- All four devices responded with 0% packet loss during testing.
+- Higher response times were observed on PC1 despite successful packet delivery.
+
+These results confirm device reachability from the Zabbix server during testing and establish an initial baseline for ICMP-based availability, latency, and packet loss monitoring.
 <br><br>
 ## Network Traffic Analysis — Wireshark
 
@@ -278,28 +292,10 @@ The capture demonstrates ICMP echo requests originating from the management subn
 
 These exchanges provide packet-level evidence of the communication used to support ICMP-based availability, latency, and packet loss monitoring.
 <br><br>
-## Infrastructure Validation Summary
-
-| Component | Validation Method |
-|---|---|
-| Virtual networking | VMware and Windows adapter configuration |
-| IPv4 addressing | Device interface verification |
-| VLAN configuration | Switch configuration verification |
-| Inter-subnet routing | Routing table and connectivity testing |
-| Layer 2 address resolution | Wireshark ARP analysis |
-| Layer 3 communication | ICMP testing and packet analysis |
-| Monitoring server connectivity | Network interface and route verification |
-
-The implemented infrastructure provides the foundation for centralized network monitoring, performance analysis, and incident management using Zabbix.
-
----
-
-### Lab Limitations
-
-Intermittent ICMP packet loss was observed on simulated production endpoints. Successful connectivity was demonstrated during verification, although the underlying cause of intermittent packet loss remains under investigation.
-
-
 ## Next Phase
 
-The next phase focuses on Zabbix monitoring implementation, including SNMP data collection, ICMP monitoring, performance metrics, alerting, and dashboard development.
+The network infrastructure was implemented to support centralized monitoring across the management and production networks. Device configurations were verified using Cisco IOS and Linux commands, while ICMP testing and Wireshark captures were used to examine network reachability, inter-subnet routing, and Layer 2 address resolution.
+
+The next phase focuses on Zabbix monitoring configuration, performance data collection, dashboard development, and incident management.
+
 
