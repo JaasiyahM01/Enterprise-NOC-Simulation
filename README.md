@@ -50,8 +50,5 @@ Simulation and investigation of a production network outage, demonstrating incid
 - Service restoration and recovery verification
 - Technical documentation
 
-<br><br>
-## Conclusion
 
-This project demonstrates the relationship between network infrastructure, centralized monitoring, and incident management while applying fundamental NOC operational practices within a simulated enterprise environment.
 
