@@ -46,7 +46,7 @@ To simulate a production network outage, FastEthernet0/1 was administratively di
 - `interface FastEthernet0/1`
 - `shutdown`
 
-![Production Uplink Failure](captures/01-initial-rtr-config.png)
+![Production Uplink Failure](INC001-captures/01-initial-rtr-config.png)
 
 *Figure 1 — Administrative shutdown of the production-facing interface on RTR1.*
 
@@ -67,7 +67,7 @@ Following the interface shutdown, Zabbix detected changes in network availabilit
 
 The NOC dashboard was used to assess the affected devices, active problems, and changes in network performance.
 
-![Network Outage Detection](captures/02-dashboard-failed.png)
+![Network Outage Detection](INC001-captures/02-dashboard-failed.png)
 
 *Figure 2 — NOC dashboard displaying production network unavailability and increased packet loss.*
 
@@ -107,7 +107,7 @@ The following commands were executed:
 - `ping -c 4 192.168.2.50`
 - `ping -c 4 192.168.2.60`
 
-![Failed Network Connectivity](captures/03-failed-connectivity.png)
+![Failed Network Connectivity](INC001-captures/03-failed-connectivity.png)
 
 *Figure 3 — ICMP connectivity testing from the Zabbix server during the production network outage.*
 
@@ -139,7 +139,7 @@ The following Cisco IOS commands were executed:
 - `show interfaces FastEthernet0/1`
 - `show ip route`
 
-![Router Troubleshooting](captures/04-troubleshooting-router.png)
+![Router Troubleshooting](INC001-captures/04-troubleshooting-router.png)
 
 *Figure 4 — Verification of router interface status, interface statistics, and routing table during the outage.*
 
@@ -203,7 +203,7 @@ The following commands were executed:
 - `ping -c 4 192.168.2.50`
 - `ping 192.168.2.60`
 
-![Restored Network Connectivity](captures/05-resolved-connectivity.png)
+![Restored Network Connectivity](INC001-captures/05-resolved-connectivity.png)
 
 *Figure 5 — Successful ICMP connectivity testing following restoration of the production-facing interface.*
 
@@ -228,7 +228,7 @@ The successful connectivity tests confirm that Layer 3 communication between the
 
 Following the restoration of network connectivity, the Problems section of Zabbix was reviewed to verify that the monitoring platform detected the recovery of affected devices and the production-facing interface.
 
-![Resolved Network Problems](captures/06-problems-resolved.png)
+![Resolved Network Problems](INC001-captures/06-problems-resolved.png)
 
 *Figure 6 — Zabbix problem records displaying resolved interface and device availability alerts.*
 
@@ -257,7 +257,7 @@ Reviewing the sequence of detected problems alongside the network topology allow
 
 The centralized NOC dashboard was reviewed to evaluate device availability, active problems, and network performance following the corrective action.
 
-![Recovered NOC Dashboard](captures/07-dashboard-resolved.png)
+![Recovered NOC Dashboard](INC001-captures/07-dashboard-resolved.png)
 
 *Figure 7 — NOC dashboard displaying restored device availability and recovery of ICMP connectivity.*
 
