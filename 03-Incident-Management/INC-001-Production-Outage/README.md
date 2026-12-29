@@ -31,6 +31,7 @@ Zabbix was used to detect changes in device availability and network performance
 | Detection Method | SNMP and ICMP Monitoring |
 | Root Cause | Administratively disabled router interface |
 | Incident Status | Resolved |
+
 <br><br>
 ## Incident Simulation
 
